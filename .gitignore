@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+npm-debug.log*
+raw-materials/
+private-materials/
+course-private/
+restricted/
+originals/
+screenshots/private/
+storage/*.json

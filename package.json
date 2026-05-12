@@ -1,0 +1,15 @@
+{
+  "name": "social-media-analytics-review",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unofficial Social Media Analytics review practice tool with local question fallback and optional server-side API support.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node scripts/safety-check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
