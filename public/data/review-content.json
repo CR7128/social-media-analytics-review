@@ -1,0 +1,1258 @@
+{
+  "courseTitle": "Social Media Analytics Review Bank",
+  "description": "面向期末复习的本地互动题库，重点练习代码解释、分析方法选择、指标理解和情景判断。",
+  "publicNotice": "Unofficial student-made review tool. Not affiliated with or endorsed by any school, course, instructor, or platform.",
+  "contentPolicy": "本题库只包含整理后的知识点和改写练习题；不公开原始课件、案例全文、作业原题、真实测验截图或受限课程资料。",
+  "modules": [
+    {
+      "id": "m1-intro",
+      "title": "Module 1: SMA 基础",
+      "summary": "理解社交媒体分析能解决什么问题、分析类型、流程和数据挑战。",
+      "topicIds": [
+        "sma-landscape",
+        "analytics-process",
+        "data-challenges"
+      ]
+    },
+    {
+      "id": "m2-behavior",
+      "title": "Module 2: 行为与扩散",
+      "summary": "掌握社交媒体漏斗、参与指标、时间趋势、回归和 Bass 扩散模型。",
+      "topicIds": [
+        "engagement-metrics",
+        "tweet-types-regression",
+        "bass-model"
+      ]
+    },
+    {
+      "id": "m3-sentiment",
+      "title": "Module 3: 情感分析",
+      "summary": "理解 valence、字典式情感分析、LLM 情感分类、趋势和人工标签对比。",
+      "topicIds": [
+        "sentiment-concepts",
+        "sentiment-r-code",
+        "llm-sentiment"
+      ]
+    },
+    {
+      "id": "m4-content",
+      "title": "Module 4: 内容分析",
+      "summary": "练习文本预处理、词云、document term matrix、LDA 主题模型和 LLM 内容分析。",
+      "topicIds": [
+        "text-preprocess",
+        "wordcloud-dtm",
+        "topic-modeling",
+        "llm-content"
+      ]
+    },
+    {
+      "id": "m5-network",
+      "title": "Module 5: 社交网络",
+      "summary": "理解图、节点、边、组件、中心性指标和网红/KOL 识别。",
+      "topicIds": [
+        "graph-basics",
+        "centrality",
+        "influencer-network"
+      ]
+    },
+    {
+      "id": "m6-strategy",
+      "title": "Module 6: 策略与效果评估",
+      "summary": "用社交数据设计策略、识别相关 KOL、计算相似度，并评估营销活动效果。",
+      "topicIds": [
+        "strategy-steps",
+        "cosine-similarity",
+        "campaign-effectiveness"
+      ]
+    },
+    {
+      "id": "final-review",
+      "title": "Final Review",
+      "summary": "混合考查代码解释、场景选择和开放式短答思路。",
+      "topicIds": [
+        "exam-code-reading",
+        "scenario-selection"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "sma-landscape",
+      "moduleId": "m1-intro",
+      "title": "社交媒体分析类型",
+      "terms": [
+        "social media analytics",
+        "customer orientation",
+        "competitor orientation",
+        "reactive",
+        "proactive"
+      ],
+      "summary": "社交媒体分析可用于监测消费者、竞争对手、品牌活动和市场趋势，既可以实时预警，也可以做周期性洞察。",
+      "checkpoints": [
+        "区分 customer vs competitor orientation",
+        "区分 reactive vs proactive analysis",
+        "说出每类分析的典型应用"
+      ],
+      "reviewPrompt": "看到一个业务目标时，先判断它是在监测谁、为了即时反应还是长期决策。"
+    },
+    {
+      "id": "analytics-process",
+      "moduleId": "m1-intro",
+      "title": "分析流程",
+      "terms": [
+        "research question",
+        "data collection",
+        "metrics",
+        "insight",
+        "recommendation"
+      ],
+      "summary": "好的分析从业务问题开始，再选择数据、指标和方法，最后转化成可执行建议。",
+      "checkpoints": [
+        "先写 business question",
+        "再选数据和指标",
+        "最后给 strategy implication"
+      ],
+      "reviewPrompt": "不要先套模型，先说明这个模型回答什么管理问题。"
+    },
+    {
+      "id": "data-challenges",
+      "moduleId": "m1-intro",
+      "title": "社交数据挑战",
+      "terms": [
+        "bias",
+        "noise",
+        "variety",
+        "volume",
+        "velocity"
+      ],
+      "summary": "社交数据常见挑战包括偏差、噪音、非结构化格式、体量大和更新快。",
+      "checkpoints": [
+        "识别 sample bias",
+        "说明噪音和虚假信息风险",
+        "解释为什么指标选择会影响结论"
+      ],
+      "reviewPrompt": "情景题里如果提到数据代表性或假消息，通常要联系 bias 和 noise。"
+    },
+    {
+      "id": "engagement-metrics",
+      "moduleId": "m2-behavior",
+      "title": "参与指标与漏斗",
+      "terms": [
+        "awareness",
+        "engagement",
+        "conversion",
+        "applause rate",
+        "amplification rate",
+        "virality rate"
+      ],
+      "summary": "社交媒体指标可按漏斗分为 awareness、engagement、conversion 和 customer metrics。",
+      "checkpoints": [
+        "知道 likes 属于 approval/applause",
+        "shares/retweets 可用于 amplification",
+        "conversion 需要链接后行为数据"
+      ],
+      "reviewPrompt": "看到 likes、shares、comments、clicks 时，先判断它属于哪个漏斗阶段。"
+    },
+    {
+      "id": "tweet-types-regression",
+      "moduleId": "m2-behavior",
+      "title": "消息类型与回归",
+      "terms": [
+        "retweet",
+        "quote tweet",
+        "reply",
+        "self reply",
+        "linear regression",
+        "log transform"
+      ],
+      "summary": "可以把 tweet 类型转成 dummy variables，再用回归分析不同类型和发布时间对 engagement 的关系。",
+      "checkpoints": [
+        "用 grepl 识别 RT",
+        "用 is.na 判断 reply",
+        "理解 log(x+1) 处理偏态和 0 值"
+      ],
+      "reviewPrompt": "代码题常考：某一行是在创建标签、筛选子集，还是建模解释 engagement。"
+    },
+    {
+      "id": "bass-model",
+      "moduleId": "m2-behavior",
+      "title": "Bass 扩散模型",
+      "terms": [
+        "Bass model",
+        "innovation",
+        "imitation",
+        "p",
+        "q",
+        "m",
+        "cumulative viewers"
+      ],
+      "summary": "Bass 模型用创新影响和模仿影响解释新想法、视频或产品如何扩散。",
+      "checkpoints": [
+        "p 是外部影响",
+        "q 是 WOM/imitator influence",
+        "m 是潜在市场或潜在观众规模"
+      ],
+      "reviewPrompt": "情景题里出现 early viral prediction 或 diffusion forecast，要想到 Bass 模型。"
+    },
+    {
+      "id": "sentiment-concepts",
+      "moduleId": "m3-sentiment",
+      "title": "情感分析概念",
+      "terms": [
+        "valence",
+        "positive",
+        "neutral",
+        "negative",
+        "dictionary",
+        "LLM"
+      ],
+      "summary": "情感分析用于判断文本情感方向（正面/中性/负面）及强度，可服务于营销活动效果评估、负面舆情预警和网红/KOL 筛选。",
+      "checkpoints": [
+        "说明 valence 是文本倾向",
+        "比较词典法与 LLM",
+        "知道 sarcasm 和 emoji 是难点"
+      ],
+      "reviewPrompt": "问优缺点时，字典法的关键词是快、便宜，但上下文理解弱。"
+    },
+    {
+      "id": "sentiment-r-code",
+      "moduleId": "m3-sentiment",
+      "title": "情感分析 R 代码",
+      "terms": [
+        "textcat",
+        "get_sentences",
+        "sentiment_by",
+        "cut",
+        "cor.test",
+        "group_by"
+      ],
+      "summary": "R 代码常涉及语言检测、句子切分、生成 ave_sentiment、按阈值分类、按时间聚合和与 rating 比较。",
+      "checkpoints": [
+        "textcat 用于语言检测",
+        "sentiment_by 生成情感分数",
+        "cut 把连续分数变成类别"
+      ],
+      "reviewPrompt": "代码解释题要说清输入、处理动作、输出变量。"
+    },
+    {
+      "id": "llm-sentiment",
+      "moduleId": "m3-sentiment",
+      "title": "LLM 情感分类",
+      "terms": [
+        "llm_sentiment",
+        "Ollama",
+        "prompt",
+        "temperature",
+        "classification"
+      ],
+      "summary": "LLM 可直接把文本按 positive/neutral/negative 分类，但要注意成本、速度、稳定性和是否严格遵循提示词。",
+      "checkpoints": [
+        "知道 options 限定输出标签",
+        "temperature 参数会影响输出一致性",
+        "对比人工标签和模型标签"
+      ],
+      "reviewPrompt": "LLM 不是绝对正确，回答时要提到 validation 和 consistency。"
+    },
+    {
+      "id": "text-preprocess",
+      "moduleId": "m4-content",
+      "title": "文本预处理",
+      "terms": [
+        "corpus",
+        "lowercase",
+        "punctuation",
+        "numbers",
+        "stopwords",
+        "lemmatization"
+      ],
+      "summary": "词云和主题模型前需要把文本转成 corpus，并做大小写、标点、数字、停用词、空格和词形还原处理。",
+      "checkpoints": [
+        "解释 stop words 为什么要删",
+        "解释 lemmatization 的作用",
+        "知道预处理会影响 topic quality"
+      ],
+      "reviewPrompt": "看到 tm_map 连续多行，通常是在建立可建模的干净文本。"
+    },
+    {
+      "id": "wordcloud-dtm",
+      "moduleId": "m4-content",
+      "title": "DTM 与词云",
+      "terms": [
+        "DocumentTermMatrix",
+        "term frequency",
+        "word cloud",
+        "colSums"
+      ],
+      "summary": "Document Term Matrix 记录每个词在每个文档中的频率，词云通常基于全部文档的词频总和。",
+      "checkpoints": [
+        "DTM 行是文档、列是词",
+        "colSums 汇总词频",
+        "词云展示频率而不解释共现结构"
+      ],
+      "reviewPrompt": "词云回答“大家常说什么词”，主题模型回答“哪些词一起出现”。"
+    },
+    {
+      "id": "topic-modeling",
+      "moduleId": "m4-content",
+      "title": "LDA 主题模型",
+      "terms": [
+        "LDA",
+        "K",
+        "Gibbs sampler",
+        "top words",
+        "topic proportion",
+        "log likelihood"
+      ],
+      "summary": "LDA 是无监督主题模型，需要预设主题数 K，并输出每个主题的 top words 和每篇文档的 topic proportions。",
+      "checkpoints": [
+        "K 是主题数",
+        "iterations 是抽样迭代次数",
+        "top.topic.words 用于解释主题"
+      ],
+      "reviewPrompt": "代码题问 LDA 输出时，要同时提 top words 和 topic proportions。"
+    },
+    {
+      "id": "llm-content",
+      "moduleId": "m4-content",
+      "title": "LLM 内容分析",
+      "terms": [
+        "summary",
+        "topic prompt",
+        "JSON output",
+        "proportional topic analysis"
+      ],
+      "summary": "LLM 可用于摘要、主题命名和主题比例打分，但要控制提示词、输出格式和样本规模。",
+      "checkpoints": [
+        "知道 context window 限制",
+        "用 JSON 便于后续解析",
+        "需要检查模型输出是否有效"
+      ],
+      "reviewPrompt": "看到 fromJSON 和 unnest_wider，通常是在把 LLM 的 JSON 结果变成表格列。"
+    },
+    {
+      "id": "graph-basics",
+      "moduleId": "m5-network",
+      "title": "图与网络结构",
+      "terms": [
+        "node",
+        "edge",
+        "directed",
+        "undirected",
+        "component",
+        "edge list"
+      ],
+      "summary": "社交网络用图表示，节点是用户或对象，边是关系；关系是否有方向决定 directed 或 undirected graph。",
+      "checkpoints": [
+        "Facebook friendship 常用 undirected",
+        "mentions/follows 常用 directed",
+        "components 是最大连通子图"
+      ],
+      "reviewPrompt": "题目描述关系时，先判断边是否有方向。"
+    },
+    {
+      "id": "centrality",
+      "moduleId": "m5-network",
+      "title": "中心性指标",
+      "terms": [
+        "degree",
+        "indegree",
+        "outdegree",
+        "closeness",
+        "betweenness"
+      ],
+      "summary": "degree 代表直接连接，closeness 代表接近全网，betweenness 代表桥梁和信息控制位置。",
+      "checkpoints": [
+        "区分 in-degree 和 out-degree",
+        "closeness 与全网距离有关",
+        "betweenness 与 shortest path 有关"
+      ],
+      "reviewPrompt": "问网红/KOL 类型时，把 reach、speed、bridge 分别对应不同中心性。"
+    },
+    {
+      "id": "influencer-network",
+      "moduleId": "m5-network",
+      "title": "网红/KOL 识别",
+      "terms": [
+        "influencer / KOL",
+        "ego graph",
+        "retweet network",
+        "mention network",
+        "seeding"
+      ],
+      "summary": "识别网红/KOL 可以用中心性指标，也要结合内容相关性和活动参与方式。",
+      "checkpoints": [
+        "outdegree 高可能主动提及很多人",
+        "betweenness 高可能连接群体",
+        "ego graph 查看邻居"
+      ],
+      "reviewPrompt": "仅中心性高不够，Module 6 会补充 relevant interest。"
+    },
+    {
+      "id": "strategy-steps",
+      "moduleId": "m6-strategy",
+      "title": "社交媒体策略",
+      "terms": [
+        "monitor conversations",
+        "identify influencers / KOLs",
+        "stickiness index",
+        "incentive design",
+        "ROI"
+      ],
+      "summary": "策略设计可从监测对话、筛选网红/KOL、识别共同特征、匹配兴趣、设计激励和复盘回报展开。",
+      "checkpoints": [
+        "先 monitor conversations",
+        "再找相关度高的网红/KOL",
+        "激励机制要连接 online talk 和 purchase"
+      ],
+      "reviewPrompt": "场景题问怎么设计营销活动（campaign），别只说发帖，要说监测、筛选、激励和评估。"
+    },
+    {
+      "id": "cosine-similarity",
+      "moduleId": "m6-strategy",
+      "title": "Cosine Similarity",
+      "terms": [
+        "cosine similarity",
+        "DocumentTermMatrix",
+        "category words",
+        "relevant influencer / KOL"
+      ],
+      "summary": "Cosine similarity 衡量两个文本向量方向相似度，可用于比较网红/KOL 过往内容与品牌类别词的相关性。",
+      "checkpoints": [
+        "相似度范围通常 0 到 1",
+        "需要先建 DTM",
+        "可降低长文本词数带来的偏差"
+      ],
+      "reviewPrompt": "题目问某个网红/KOL 是否适合品牌时，要想到内容相似度，而不只是粉丝数。"
+    },
+    {
+      "id": "campaign-effectiveness",
+      "moduleId": "m6-strategy",
+      "title": "营销活动效果评估",
+      "terms": [
+        "promotion spend",
+        "revenue",
+        "organic views",
+        "paid views",
+        "regression",
+        "confound"
+      ],
+      "summary": "评估营销活动效果时，要同时看财务指标、非财务指标和同时发生的战略变化，并用模型控制混杂因素。",
+      "checkpoints": [
+        "用 revenue/purchase 衡量销售结果",
+        "用 views/shares/comments 衡量传播",
+        "回归可控制 SellToAmazon、holiday、time trend"
+      ],
+      "reviewPrompt": "问“如何分离营销活动影响”时，回答要包含控制变量或对比设计。"
+    },
+    {
+      "id": "exam-code-reading",
+      "moduleId": "final-review",
+      "title": "代码解释答题法",
+      "terms": [
+        "input",
+        "operation",
+        "output",
+        "interpretation"
+      ],
+      "summary": "代码解释题要说清代码读入什么、创建什么变量、执行什么模型或图形、输出如何用于分析。",
+      "checkpoints": [
+        "先识别函数",
+        "再说明数据对象变化",
+        "最后说管理含义"
+      ],
+      "reviewPrompt": "答题句式：这段代码把……转成……，用于……，输出可以解释……。"
+    },
+    {
+      "id": "scenario-selection",
+      "moduleId": "final-review",
+      "title": "情景题选方法",
+      "terms": [
+        "method selection",
+        "metric selection",
+        "managerial question"
+      ],
+      "summary": "情景题通常要求根据业务问题选择指标或方法，而不是机械背诵定义。",
+      "checkpoints": [
+        "viral growth 选 Bass",
+        "attitude 选 sentiment",
+        "topic discovery 选 content/topic model",
+        "KOL 选择看 network + relevance"
+      ],
+      "reviewPrompt": "先找关键词：传播、态度、主题、KOL、效果评估。"
+    }
+  ],
+  "multipleChoiceStyle": {
+    "sourceUse": "Use private review examples only as style references. Do not publish original restricted questions.",
+    "promptPattern": "Multiple-choice prompts should resemble exam review questions: concise English best-answer questions, often starting with Which of the following, Which statement is NOT true, or a short brand/social media scenario.",
+    "choiceGuide": "Generated multiple-choice questions should use 5 alternatives. Distractors should be plausible course-related alternatives rather than obviously silly answers.",
+    "formatGuide": [
+      "Use best-answer wording",
+      "Mix concept, metric, scenario, and short code-recognition questions",
+      "Occasionally use NOT/least appropriate wording, but make the negative word visually clear in the prompt",
+      "Avoid long code blocks and avoid multiple correct answers",
+      "Use All of the above or None of the above sparingly"
+    ]
+  },
+  "shortAnswerStyle": {
+    "sourceUse": "Only use private review materials as style references. Do not publish original restricted questions.",
+    "promptPattern": "Short-answer prompts should look like exam review questions: concise English wording, often paired with a short R code block, asking what the code does, what output to evaluate, how to interpret it, or when to apply the method.",
+    "lengthGuide": "Prompt: 1-3 English sentences. Code: usually 4-10 short lines. Student answer target: one compact paragraph or 3-5 bullet points.",
+    "rubricGuide": [
+      "Name the analysis or method",
+      "Explain key code operations or parameters",
+      "Describe the output to evaluate",
+      "Connect the output to a social media analytics scenario",
+      "For concept questions, include advantages, limitations, and suitable use cases"
+    ]
+  },
+  "shortAnswerQuestions": [
+    {
+      "id": "sa001",
+      "topicId": "topic-modeling",
+      "type": "short",
+      "prompt": "What analysis is performed by the following lines of code? What outputs would you evaluate after running it, and give one social media scenario where it is useful.",
+      "code": "input <- dtm2ldaformat(DTM)\nset.seed(12345)\nK <- 4\nN <- 1000\nresult <- lda.collapsed.gibbs.sampler(\n  input$documents, K, input$vocab, N,\n  alpha = 1 / K, eta = 0.1,\n  compute.log.likelihood = TRUE)",
+      "rubric": [
+        "Identify the code as running an LDA topic model",
+        "Explain that K sets the number of topics and N sets the number of iterations",
+        "Mention evaluating top words and topic proportions",
+        "Give a relevant scenario such as discovering themes in reviews, comments, or posts"
+      ]
+    },
+    {
+      "id": "sa002",
+      "topicId": "sentiment-r-code",
+      "type": "short",
+      "prompt": "What does this code do? Explain the new variable it creates and how the result could be used in sentiment analysis.",
+      "code": "reviews$senti <- cut(\n  reviews$ave_sentiment,\n  breaks = c(-Inf, -0.05, 0.05, Inf),\n  labels = c('negative', 'neutral', 'positive')\n)\ntable(reviews$senti)",
+      "rubric": [
+        "Explain that cut converts continuous sentiment scores into categories",
+        "Correctly describe the negative, neutral, and positive thresholds",
+        "Explain that table counts the number of reviews in each category",
+        "Connect the result to summarizing customer attitude or campaign response"
+      ]
+    },
+    {
+      "id": "sa003",
+      "topicId": "bass-model",
+      "type": "short",
+      "prompt": "What kind of model is applied in this code? What question does the prediction help answer in a social media analytics setting?",
+      "code": "newdata$cumulative <- cumsum(newdata$views_per_day)\nfit <- diffusion(newdata$views_per_day, type = 'bass')\npred <- predict(fit, 20)\nplot(pred, cumulative = FALSE)",
+      "rubric": [
+        "Identify the Bass diffusion model",
+        "Explain that cumulative views and daily views describe diffusion over time",
+        "Explain that predict estimates future viewing or adoption periods",
+        "Connect the result to virality, campaign spread, or early growth forecasting"
+      ]
+    },
+    {
+      "id": "sa004",
+      "topicId": "text-preprocess",
+      "type": "short",
+      "prompt": "Explain the purpose of the following preprocessing steps. Why are these steps useful before word cloud or topic model analysis?",
+      "code": "docs <- VCorpus(VectorSource(texts))\ndocs <- tm_map(docs, content_transformer(tolower))\ndocs <- tm_map(docs, removePunctuation)\ndocs <- tm_map(docs, removeNumbers)\ndocs <- tm_map(docs, removeWords, stopwords('english'))\ndocs <- tm_map(docs, stripWhitespace)",
+      "rubric": [
+        "Explain that the code converts raw text into a corpus",
+        "Describe cleaning steps such as lowercasing, removing punctuation, numbers, stopwords, and extra spaces",
+        "Explain that preprocessing reduces noise and standardizes text",
+        "Connect the cleaned text to word clouds, DTM, or topic models"
+      ]
+    },
+    {
+      "id": "sa005",
+      "topicId": "centrality",
+      "type": "short",
+      "prompt": "What social network measures are calculated in this code? Explain how the measures can help identify influencers.",
+      "code": "user$degree <- degree(g, mode = 'all')\nuser$indegree <- degree(g, mode = 'in')\nuser$outdegree <- degree(g, mode = 'out')\nuser$closeness <- centr_clo(g)$res\nuser$betweenness <- centr_betw(g)$res",
+      "rubric": [
+        "Name degree, indegree, outdegree, closeness, and betweenness centrality",
+        "Explain that degree measures number of connections",
+        "Explain closeness as being near others and betweenness as bridging communities",
+        "Connect centrality to identifying influential or strategically positioned users"
+      ]
+    },
+    {
+      "id": "sa006",
+      "topicId": "cosine-similarity",
+      "type": "short",
+      "prompt": "What does this code measure? Explain why this measure is useful when selecting an influencer for a brand campaign.",
+      "code": "docs <- VCorpus(VectorSource(c(category_words, influencer_posts)))\ndtm <- DocumentTermMatrix(docs)\nrelevance <- 1 - dist(\n  as.matrix(dtm[1, ]),\n  as.matrix(dtm[2, ]),\n  method = 'cosine'\n)",
+      "rubric": [
+        "Identify cosine similarity or content relevance",
+        "Explain that the code compares category keywords with influencer posts",
+        "Explain that a higher score means stronger content alignment",
+        "Connect relevance to choosing influencers who talk about the brand category"
+      ]
+    },
+    {
+      "id": "sa007",
+      "topicId": "campaign-effectiveness",
+      "type": "short",
+      "prompt": "What research question does this regression help answer? Why are control variables important in this evaluation?",
+      "code": "model <- lm(\n  TotalRevenue ~ PromotionSpend + SellToAmazon + HolidayMonths + Day,\n  data = campaign\n)\nsummary(model)",
+      "rubric": [
+        "Explain that the regression evaluates the relationship between promotion spend and revenue",
+        "Mention that control variables account for channel changes, holidays, and time trends",
+        "Explain that controls reduce incorrect attribution",
+        "Connect the model to campaign effectiveness evaluation"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q001",
+      "topicId": "sma-landscape",
+      "type": "concept",
+      "prompt": "A company wants to continuously monitor competitors’ new product launches, price promotions, and social media discussions. Which type of social media analytics does this best represent?",
+      "choices": [
+        "Customer-oriented reactive analysis",
+        "Competitor-oriented monitoring",
+        "Image recognition only",
+        "Survey-based customer satisfaction"
+      ],
+      "answerIndex": 1,
+      "explanation": "监测竞争对手活动属于 competitor-oriented monitoring，重点是跟踪对手动作和市场反应。"
+    },
+    {
+      "id": "q002",
+      "topicId": "data-challenges",
+      "type": "scenario",
+      "prompt": "A brand analyzes only users who actively complain on X and generalizes the findings to all consumers. Which issue is the conclusion most vulnerable to?",
+      "choices": [
+        "Selection bias",
+        "High model accuracy",
+        "Perfect representativeness",
+        "Noisy visualization color"
+      ],
+      "answerIndex": 0,
+      "explanation": "主动发帖的人不一定代表全部消费者，这是典型选择偏差。"
+    },
+    {
+      "id": "q003",
+      "topicId": "analytics-process",
+      "type": "scenario",
+      "prompt": "In an open-ended scenario, a brand wants to know whether a campaign should continue. What is the most reasonable analysis sequence?",
+      "choices": [
+        "Choose the most complex model first, then look for a question",
+        "Define the business question and metrics first, then collect data and choose methods",
+        "Only create a word cloud",
+        "Only look at the most popular posts"
+      ],
+      "answerIndex": 1,
+      "explanation": "社交媒体分析应从业务问题出发，再匹配数据、指标和方法。"
+    },
+    {
+      "id": "q004",
+      "topicId": "engagement-metrics",
+      "type": "metric",
+      "prompt": "If all diffusion behaviors such as shares, retweets, and reposts are divided by followers, which metric is this closest to?",
+      "choices": [
+        "Applause rate",
+        "Amplification rate",
+        "Bounce rate",
+        "Net promoter score"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amplification rate 关注分享或转发行为相对于粉丝规模的比例。"
+    },
+    {
+      "id": "q005",
+      "topicId": "engagement-metrics",
+      "type": "metric",
+      "prompt": "If the question is whether visitors from social media completed purchases, why are likes alone insufficient?",
+      "choices": [
+        "Likes are earlier engagement signals and do not directly prove purchase conversion",
+        "Likes always equal purchases",
+        "Likes can only be used in a Bass model",
+        "Likes cannot be recorded"
+      ],
+      "answerIndex": 0,
+      "explanation": "购买是 conversion 层面的结果，通常需要网站或销售数据配合。"
+    },
+    {
+      "id": "q006",
+      "topicId": "tweet-types-regression",
+      "type": "code",
+      "prompt": "What is the main purpose of this R code?",
+      "code": "posts$is_retweet <- grepl('^RT', posts$text)\ntable(posts$is_retweet)",
+      "choices": [
+        "Identify whether text starts with RT and count retweets vs. non-retweets",
+        "Translate all text into English",
+        "Calculate sentiment scores for each tweet",
+        "Build a Bass diffusion model"
+      ],
+      "answerIndex": 0,
+      "explanation": "grepl('^RT', ...) 会检查字符串开头是否为 RT，常用来创建 retweet dummy variable。"
+    },
+    {
+      "id": "q007",
+      "topicId": "tweet-types-regression",
+      "type": "code",
+      "prompt": "How should the core output of this code be interpreted?",
+      "code": "model <- lm(log(likes + 1) ~ is_retweet + is_reply + factor(weekday), data = posts)\nsummary(model)",
+      "choices": [
+        "It compares how message type and weekday relate to likes",
+        "It splits text into sentences",
+        "It calculates cosine similarity",
+        "It removes all missing values and exports a CSV"
+      ],
+      "answerIndex": 0,
+      "explanation": "lm 以 log(likes+1) 为因变量，用消息类型和 weekday 解释 engagement。"
+    },
+    {
+      "id": "q008",
+      "topicId": "bass-model",
+      "type": "concept",
+      "prompt": "In the Bass model, which mechanism is q closest to?",
+      "choices": [
+        "External advertising influence",
+        "Word-of-mouth or imitation influence",
+        "Data cleaning intensity",
+        "Number of topics"
+      ],
+      "answerIndex": 1,
+      "explanation": "p 是 innovation 或外部影响，q 是 imitation 或 WOM 影响。"
+    },
+    {
+      "id": "q009",
+      "topicId": "bass-model",
+      "type": "code",
+      "prompt": "What analysis is this code most likely used for?",
+      "code": "new_views <- video[-1, ]\nnew_views$cumulative_views <- cumsum(new_views$views_per_day)\nfit <- diffusion(new_views$views_per_day, type = 'bass')",
+      "choices": [
+        "Analyzing the diffusion of video views with a Bass model",
+        "Calculating centrality metrics",
+        "Running an LDA topic model",
+        "Detecting comment language"
+      ],
+      "answerIndex": 0,
+      "explanation": "cumsum 得到累计观看量，diffusion(..., type='bass') 用于拟合 Bass 扩散模型。"
+    },
+    {
+      "id": "q010",
+      "topicId": "bass-model",
+      "type": "scenario",
+      "prompt": "A brand video has been online for four days and the team wants to predict future diffusion. Which method should be considered first?",
+      "choices": [
+        "Bass diffusion model",
+        "Word cloud only",
+        "NPS survey only",
+        "Manual coding only"
+      ],
+      "answerIndex": 0,
+      "explanation": "早期传播数据预测未来新观众和累计观众，正是 Bass 模型的应用场景。"
+    },
+    {
+      "id": "q011",
+      "topicId": "sentiment-concepts",
+      "type": "concept",
+      "prompt": "In sentiment analysis, what does valence primarily refer to?",
+      "choices": [
+        "The positive, negative, or neutral orientation of text",
+        "The number of network nodes",
+        "The top words of each topic",
+        "Cumulative video views"
+      ],
+      "answerIndex": 0,
+      "explanation": "Valence 是文本或行动的情感方向，例如 positive、neutral、negative。"
+    },
+    {
+      "id": "q012",
+      "topicId": "sentiment-concepts",
+      "type": "scenario",
+      "prompt": "A company wants to know whether a potential influencer has historically liked the brand. What is the most direct method?",
+      "choices": [
+        "Collect relevant posts and conduct sentiment analysis",
+        "Only look at follower count",
+        "Only look at network diameter",
+        "Only run a Bass model"
+      ],
+      "answerIndex": 0,
+      "explanation": "判断态度倾向时，应分析该网红/KOL 关于品牌或产品的文本情感。"
+    },
+    {
+      "id": "q013",
+      "topicId": "sentiment-r-code",
+      "type": "code",
+      "prompt": "What is this R code creating?",
+      "code": "reviews <- reviews %>% mutate(language = textcat(text))\nenglish_reviews <- reviews %>% filter(language == 'english')",
+      "choices": [
+        "Language labels for reviews and a filtered set of English reviews",
+        "User centrality scores",
+        "Future sales predictions",
+        "Topic proportions"
+      ],
+      "answerIndex": 0,
+      "explanation": "textcat(text) 给文本打语言标签，filter 保留英文评论。"
+    },
+    {
+      "id": "q014",
+      "topicId": "sentiment-r-code",
+      "type": "code",
+      "prompt": "What is the main role of cut in the code below?",
+      "code": "reviews$senti <- cut(reviews$ave_sentiment,\n  breaks = c(-Inf, -0.05, 0.05, Inf),\n  labels = c('negative', 'neutral', 'positive'))",
+      "choices": [
+        "Convert continuous sentiment scores into negative, neutral, and positive categories",
+        "Remove all stopwords",
+        "Calculate the angle between two text vectors",
+        "Merge data by date"
+      ],
+      "answerIndex": 0,
+      "explanation": "cut 根据阈值把 ave_sentiment 离散化成三个情感标签。"
+    },
+    {
+      "id": "q015",
+      "topicId": "sentiment-r-code",
+      "type": "code",
+      "prompt": "What is this output table best suited to check?",
+      "code": "table(reviews$human_label, reviews$model_sentiment)",
+      "choices": [
+        "Whether human labels and model sentiment classifications agree",
+        "Whether a network is connected",
+        "The frequency of each word",
+        "Daily advertising spend"
+      ],
+      "answerIndex": 0,
+      "explanation": "交叉表可以比较人工标注和模型预测的分类分布。"
+    },
+    {
+      "id": "q016",
+      "topicId": "llm-sentiment",
+      "type": "concept",
+      "prompt": "When using an LLM for sentiment classification, why is temperature often set to 0?",
+      "choices": [
+        "To improve consistency and reproducibility",
+        "To force the model to be humorous",
+        "To increase random answers",
+        "To automatically remove stopwords"
+      ],
+      "answerIndex": 0,
+      "explanation": "低 temperature 通常让分类任务更稳定，减少随机波动。"
+    },
+    {
+      "id": "q017",
+      "topicId": "text-preprocess",
+      "type": "code",
+      "prompt": "What step does this group of code mainly perform?",
+      "code": "docs <- tm_map(docs, content_transformer(tolower))\ndocs <- tm_map(docs, removePunctuation)\ndocs <- tm_map(docs, removeWords, stopwords('english'))\ndocs <- tm_map(docs, content_transformer(lemmatize_strings))",
+      "choices": [
+        "Text preprocessing for word clouds or topic modeling",
+        "Estimating a regression model",
+        "Calculating campaign ROI",
+        "Filtering network components"
+      ],
+      "answerIndex": 0,
+      "explanation": "这些 tm_map 步骤依次处理大小写、标点、停用词和词形还原。"
+    },
+    {
+      "id": "q018",
+      "topicId": "text-preprocess",
+      "type": "concept",
+      "prompt": "What is the main purpose of lemmatization in content analysis?",
+      "choices": [
+        "Reduce different word forms to a base form when possible",
+        "Turn text into images",
+        "Calculate like rate",
+        "Identify bridge nodes in a network"
+      ],
+      "answerIndex": 0,
+      "explanation": "Lemmatization 可让 eat、eating、ate 等相关词更容易合并理解。"
+    },
+    {
+      "id": "q019",
+      "topicId": "wordcloud-dtm",
+      "type": "code",
+      "prompt": "What is the analytical goal of this code?",
+      "code": "dtm_matrix <- as.matrix(dtm)\nword_freq <- sort(colSums(dtm_matrix), decreasing = TRUE)",
+      "choices": [
+        "Calculate the total frequency of each term across all documents",
+        "Fit a linear regression",
+        "Generate a network edge list",
+        "Predict future views"
+      ],
+      "answerIndex": 0,
+      "explanation": "DTM 的列代表词，colSums 汇总每个词在所有文档中的出现次数。"
+    },
+    {
+      "id": "q020",
+      "topicId": "wordcloud-dtm",
+      "type": "concept",
+      "prompt": "What is the key difference between a word cloud and a topic model?",
+      "choices": [
+        "A word cloud shows overall term frequency; a topic model examines co-occurrence patterns across documents",
+        "A word cloud is always more accurate than a topic model",
+        "Topic models cannot be used for text",
+        "They are exactly the same"
+      ],
+      "answerIndex": 0,
+      "explanation": "词云展示高频词；主题模型进一步分析哪些词经常一起出现。"
+    },
+    {
+      "id": "q021",
+      "topicId": "topic-modeling",
+      "type": "code",
+      "prompt": "What is this code doing?",
+      "code": "K <- 4\nN <- 1000\nresult <- lda.collapsed.gibbs.sampler(input$documents, K, input$vocab, N,\n  alpha = 1 / K, eta = 0.1, compute.log.likelihood = TRUE)",
+      "choices": [
+        "Running an LDA topic model with 4 topics and 1000 iterations",
+        "Calculating PageRank for 4 influencers",
+        "Building 1000 regression models",
+        "Filtering 4 negative comments"
+      ],
+      "answerIndex": 0,
+      "explanation": "K 是主题数，N 是 Gibbs sampler 迭代次数，这段代码拟合 LDA。"
+    },
+    {
+      "id": "q022",
+      "topicId": "topic-modeling",
+      "type": "code",
+      "prompt": "After running LDA, how should the output of the following code be interpreted?",
+      "code": "top_words <- top.topic.words(result$topics, 10, by.score = TRUE)\nT1 <- t(result$document_sums)\ntopic_prop <- T1 / rowSums(T1)",
+      "choices": [
+        "It extracts keywords for each topic and calculates topic proportions for each document",
+        "It obtains in-degree for each user",
+        "It calculates retweet rate for each tweet",
+        "It converts dates into months"
+      ],
+      "answerIndex": 0,
+      "explanation": "top.topic.words 帮助命名主题，topic_prop 表示每篇文档由各主题构成的比例。"
+    },
+    {
+      "id": "q023",
+      "topicId": "topic-modeling",
+      "type": "scenario",
+      "prompt": "A brand has thousands of open-ended reviews and wants to know the hidden themes people discuss. Which method is most appropriate?",
+      "choices": [
+        "Topic modeling",
+        "Only average likes",
+        "Only NPS",
+        "Only network diameter"
+      ],
+      "answerIndex": 0,
+      "explanation": "主题模型适合从大量文本中发现潜在讨论主题。"
+    },
+    {
+      "id": "q024",
+      "topicId": "llm-content",
+      "type": "code",
+      "prompt": "What step has the LLM output usually gone through in this code?",
+      "code": "parsed <- topic_output %>%\n  mutate(json_data = map(topic_json, ~ fromJSON(as.character(.x)))) %>%\n  unnest_wider(json_data)",
+      "choices": [
+        "Parsing an LLM-returned JSON string into table columns",
+        "Converting text into a network graph",
+        "Fitting a Bass model",
+        "Calculating weekday averages"
+      ],
+      "answerIndex": 0,
+      "explanation": "fromJSON 解析 JSON，unnest_wider 把 JSON 字段展开成数据列。"
+    },
+    {
+      "id": "q025",
+      "topicId": "llm-content",
+      "type": "concept",
+      "prompt": "Why is raw JSON often requested when using an LLM for content analysis?",
+      "choices": [
+        "It is easier for programs to parse and analyze in tables",
+        "It makes the answer more like a story",
+        "It increases model randomness",
+        "It avoids all data structure"
+      ],
+      "answerIndex": 0,
+      "explanation": "结构化 JSON 输出可直接转成列，方便做统计或可视化。"
+    },
+    {
+      "id": "q026",
+      "topicId": "graph-basics",
+      "type": "concept",
+      "prompt": "In a Twitter/X mention network, if A mentions B, what type of edge should usually represent this relationship?",
+      "choices": [
+        "Directed edge from A to B",
+        "Undirected friendship edge",
+        "No edge",
+        "A topic proportion"
+      ],
+      "answerIndex": 0,
+      "explanation": "提及关系有方向：发出提及的人是 source，被提及的人是 target。"
+    },
+    {
+      "id": "q027",
+      "topicId": "graph-basics",
+      "type": "code",
+      "prompt": "What does this code mainly accomplish?",
+      "code": "edge_matrix <- as.matrix(edges[, 1:2])\ng <- graph_from_edgelist(edge_matrix, directed = TRUE)\ng <- simplify(g)",
+      "choices": [
+        "Create a directed graph from an edge list and remove duplicate or redundant structures",
+        "Build a sentiment dictionary",
+        "Calculate total sales",
+        "Generate word cloud colors"
+      ],
+      "answerIndex": 0,
+      "explanation": "graph_from_edgelist 创建图，directed=TRUE 表示有方向，simplify 清理冗余边。"
+    },
+    {
+      "id": "q028",
+      "topicId": "centrality",
+      "type": "concept",
+      "prompt": "If you want to find users with the most direct connections and the largest potential reach, which metric should you examine first?",
+      "choices": [
+        "Degree centrality",
+        "Log likelihood",
+        "Average basket",
+        "Stopword count"
+      ],
+      "answerIndex": 0,
+      "explanation": "Degree centrality 反映节点直接连接数，常用于衡量直接 reach。"
+    },
+    {
+      "id": "q029",
+      "topicId": "centrality",
+      "type": "concept",
+      "prompt": "What network role does a user with high betweenness centrality usually play?",
+      "choices": [
+        "A bridge connecting different groups",
+        "Someone who must have the highest sales",
+        "The most positive sentiment user",
+        "The user with the longest text"
+      ],
+      "answerIndex": 0,
+      "explanation": "Betweenness 计算节点位于其他节点最短路径上的程度，适合识别桥梁。"
+    },
+    {
+      "id": "q030",
+      "topicId": "centrality",
+      "type": "code",
+      "prompt": "What is this code mainly calculating?",
+      "code": "users$indegree <- degree(g, mode = 'in')\nusers$outdegree <- degree(g, mode = 'out')\nusers$betweenness <- centr_betw(g)$res",
+      "choices": [
+        "In-degree, out-degree, and betweenness centrality in a directed graph",
+        "Review sentiment scores",
+        "Promotion spend elasticity",
+        "Topic word frequency"
+      ],
+      "answerIndex": 0,
+      "explanation": "degree(mode='in'/'out') 分别计算入度和出度，centr_betw 计算节点 betweenness。"
+    },
+    {
+      "id": "q031",
+      "topicId": "influencer-network",
+      "type": "scenario",
+      "prompt": "A user does not have the most followers, but often connects two otherwise disconnected communities. Which metric matters if the goal is information diffusion?",
+      "choices": [
+        "Betweenness centrality",
+        "Only applause rate",
+        "Only sentiment dictionary size",
+        "Only average price"
+      ],
+      "answerIndex": 0,
+      "explanation": "连接不同社群的桥梁角色对应 betweenness centrality。"
+    },
+    {
+      "id": "q032",
+      "topicId": "influencer-network",
+      "type": "code",
+      "prompt": "What is make_ego_graph most useful for in this code?",
+      "code": "neighbors_1 <- make_ego_graph(g, order = 1, nodes = V(g)[target_id], mode = 'all')[[1]]",
+      "choices": [
+        "Viewing the first-order neighbor network around a target node",
+        "Calculating the number of LDA topics",
+        "Predicting sales 20 days later",
+        "Classifying comments as positive, negative, or neutral"
+      ],
+      "answerIndex": 0,
+      "explanation": "ego graph 展示某个节点周围指定距离内的邻居结构。"
+    },
+    {
+      "id": "q033",
+      "topicId": "strategy-steps",
+      "type": "scenario",
+      "prompt": "A local restaurant brand wants to design a social media campaign. According to the course framework, what should be the first step?",
+      "choices": [
+        "Monitor local social conversations to understand the market and user discussions",
+        "Randomly hire a celebrity spokesperson first",
+        "Ignore data and post coupons immediately",
+        "Only run a final sales regression"
+      ],
+      "answerIndex": 0,
+      "explanation": "策略设计从 monitor conversations 开始，再筛选网红/KOL 并设计激励。"
+    },
+    {
+      "id": "q034",
+      "topicId": "strategy-steps",
+      "type": "concept",
+      "prompt": "What problem does a stickiness index or content relevance metric try to solve?",
+      "choices": [
+        "Whether an influencer truly cares about the brand or category",
+        "Whether advertising spend is zero",
+        "Whether the network is undirected",
+        "Whether reviews contain emoji"
+      ],
+      "answerIndex": 0,
+      "explanation": "仅有影响力不够，还要看网红/KOL 历史内容与品类是否相关。"
+    },
+    {
+      "id": "q035",
+      "topicId": "cosine-similarity",
+      "type": "code",
+      "prompt": "What is this code mainly used for?",
+      "code": "docs <- VCorpus(VectorSource(c(category_words, influencer_posts)))\ndtm <- DocumentTermMatrix(docs)\nscore <- 1 - dist(as.matrix(dtm[1, ]), as.matrix(dtm[2, ]), method = 'cosine')",
+      "choices": [
+        "Calculating cosine similarity between category keywords and influencer posts",
+        "Calculating average sentiment scores",
+        "Estimating Bass model parameters",
+        "Generating a directed network"
+      ],
+      "answerIndex": 0,
+      "explanation": "把品类词和历史发帖放入同一个 DTM 后，可用 cosine similarity 衡量内容相关性。"
+    },
+    {
+      "id": "q036",
+      "topicId": "cosine-similarity",
+      "type": "concept",
+      "prompt": "Why is cosine similarity more appropriate than simply counting shared words when comparing texts of different lengths?",
+      "choices": [
+        "It considers vector direction and reduces the advantage of longer texts having more words",
+        "It only applies to images",
+        "It is always equal to word count",
+        "It cannot process text"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cosine similarity 比较向量夹角，而不是只比共同词数量。"
+    },
+    {
+      "id": "q037",
+      "topicId": "campaign-effectiveness",
+      "type": "code",
+      "prompt": "What question does this regression code try to answer?",
+      "code": "model <- lm(TotalRevenue ~ PromotionSpend + SellToAmazon + HolidayMonths + Day, data = campaign)\nsummary(model)",
+      "choices": [
+        "After controlling for channel changes, holidays, and time trends, what is the relationship between promotion spend and revenue?",
+        "Detecting review language",
+        "Calculating network components",
+        "Generating an LLM summary"
+      ],
+      "answerIndex": 0,
+      "explanation": "多元回归可在控制其他变量后评估 PromotionSpend 和 TotalRevenue 的关联。"
+    },
+    {
+      "id": "q038",
+      "topicId": "campaign-effectiveness",
+      "type": "scenario",
+      "prompt": "A campaign launches while the company also adds Amazon as a sales channel. Why should this variable be controlled when evaluating advertising effects?",
+      "choices": [
+        "Otherwise sales growth may be incorrectly attributed entirely to advertising",
+        "Because Amazon must have zero sales",
+        "Because control variables delete all data",
+        "Because sentiment analysis cannot use dates"
+      ],
+      "answerIndex": 0,
+      "explanation": "渠道变化是混杂因素，可能影响收入，需要控制或单独讨论。"
+    },
+    {
+      "id": "q039",
+      "topicId": "campaign-effectiveness",
+      "type": "metric",
+      "prompt": "When evaluating the non-financial diffusion effect of a viral video campaign, which set of metrics is most appropriate?",
+      "choices": [
+        "Views, shares, comments, and organic vs. paid views",
+        "Only employee count",
+        "Only topic K",
+        "Only graph radius"
+      ],
+      "answerIndex": 0,
+      "explanation": "传播效果应看观看、分享、评论和自然/付费流量等指标。"
+    },
+    {
+      "id": "q040",
+      "topicId": "exam-code-reading",
+      "type": "scenario",
+      "prompt": "In an exam, when you encounter an unfamiliar piece of R code, what is the safest explanation structure?",
+      "choices": [
+        "Explain the input data first, then the code operation, then the output and analytical use",
+        "Only translate each English word",
+        "Only write “this is R code”",
+        "Write an unrelated memorized definition"
+      ],
+      "answerIndex": 0,
+      "explanation": "代码解释题通常按 input-operation-output-interpretation 最清楚。"
+    },
+    {
+      "id": "q041",
+      "topicId": "scenario-selection",
+      "type": "scenario",
+      "prompt": "A brand wants to identify hidden issues in user discussions and compare topic proportions across review types. Which analysis should be used?",
+      "choices": [
+        "Topic model plus topic proportion comparison",
+        "Only Bass model",
+        "Only degree centrality",
+        "Only conversion rate"
+      ],
+      "answerIndex": 0,
+      "explanation": "隐藏议题和主题比例是 topic modeling 的典型输出和后续分析。"
+    },
+    {
+      "id": "q042",
+      "topicId": "scenario-selection",
+      "type": "scenario",
+      "prompt": "A brand wants to find KOLs who can reach many people and often talk about the relevant category. Which analyses should be combined?",
+      "choices": [
+        "Network centrality plus cosine similarity/content relevance",
+        "Only histogram",
+        "Only NPS",
+        "Only remove punctuation"
+      ],
+      "answerIndex": 0,
+      "explanation": "网红/KOL 识别要结合网络影响力和内容相关性。"
+    }
+  ],
+  "localVariants": [
+    {
+      "id": "v001",
+      "topicId": "sentiment-r-code",
+      "type": "code",
+      "prompt": "What does this code mainly do?",
+      "code": "monthly <- reviews %>% group_by(yearmonth) %>% summarize(mean_score = mean(ave_sentiment, na.rm = TRUE))",
+      "choices": [
+        "Calculate average sentiment score by month",
+        "Create a directed graph",
+        "Calculate q in the Bass model",
+        "Remove all English reviews"
+      ],
+      "answerIndex": 0,
+      "explanation": "group_by + summarize 常用于按时间单位聚合指标。"
+    },
+    {
+      "id": "v002",
+      "topicId": "centrality",
+      "type": "concept",
+      "prompt": "If a node has a short average distance to other nodes in the network, which metric is it likely to perform well on?",
+      "choices": [
+        "Closeness centrality",
+        "Sentiment strength",
+        "Average basket",
+        "Stopword frequency"
+      ],
+      "answerIndex": 0,
+      "explanation": "Closeness centrality 与节点到其他节点的距离有关。"
+    },
+    {
+      "id": "v003",
+      "topicId": "topic-modeling",
+      "type": "scenario",
+      "prompt": "If the top words from an LDA topic are difficult to interpret, what is the most reasonable next step for the analyst?",
+      "choices": [
+        "Adjust preprocessing, stopwords, or the number of topics, and manually inspect representative texts",
+        "Immediately declare the model perfect",
+        "Delete all data",
+        "Use sales regression to explain text topics"
+      ],
+      "answerIndex": 0,
+      "explanation": "主题模型需要分析师评价和迭代，不是自动给出完美主题。"
+    }
+  ],
+  "encouragements": [
+    "代码题先别慌，先找函数名，再说输入、操作、输出。",
+    "情景题的关键词通常会暗示方法：传播、态度、主题、KOL 或效果评估。",
+    "能把指标和业务问题连起来，比只背定义更稳。",
+    "错题复盘时，把错因写成下一次能执行的一步。"
+  ]
+}
